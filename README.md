@@ -384,12 +384,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **FastAPI** for the web framework
 - **Community contributors** for feedback and improvements
 
-## 📞 Support
-
-- **Documentation**: [Wiki](https://github.com/your-org/agentic-graphrag/wiki)
-- **Issues**: [GitHub Issues](https://github.com/your-org/agentic-graphrag/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/agentic-graphrag/discussions)
-- **Email**: support@agentic-graphrag.com
-
----
-
