@@ -1,0 +1,44 @@
+# Core dependencies
+fastapi
+uvicorn
+pydantic
+python-dotenv
+
+# Database dependencies
+pymongo
+neo4j
+redis
+qdrant-client
+
+# LLM and AI dependencies
+openai>=1.0.0
+groq
+anthropic
+langchain
+langchain-openai
+langchain-community
+
+# Graph and vector processing
+networkx
+sentence-transformers
+rank-bm25
+faiss-cpu
+
+# AWS dependencies
+boto3
+botocore
+
+# Additional utilities
+numpy
+pandas
+requests
+httpx
+aiofiles
+python-multipart
+json_repair
+
+# Development and testing
+pytest
+pytest-asyncio
+black
+flake8
