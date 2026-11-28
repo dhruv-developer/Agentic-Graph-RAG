@@ -2,7 +2,7 @@ import json
 from sentence_transformers import SentenceTransformer
 from app.config import mongo_db, qdrant_client, redis_client, neo4j_driver
 
-model = SentenceTransformer('all-MiniLM-L6-v2')
+model = SentenceTransformer('all-MiniLM-L6-v2', device=__import__('os').getenv('EMBED_DEVICE') or None)
 
 class QueryService:
 

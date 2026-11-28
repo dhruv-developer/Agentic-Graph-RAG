@@ -1,3 +1,4 @@
+from app.utils.llm_json import loads_llm
 """
 Enhanced Agentic Router: Advanced ParserAgent, PlannerAgent, Router with dynamic tool selection and multi-step reasoning.
 
@@ -35,7 +36,7 @@ GROQ_CLIENT = Groq(api_key=os.getenv("GROQ_API_KEY", os.getenv("GROQ_API_KEY", "
 GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 # Reuse embedding model
-EMBED_MODEL = SentenceTransformer("all-MiniLM-L6-v2")
+EMBED_MODEL = SentenceTransformer("all-MiniLM-L6-v2", device=__import__('os').getenv('EMBED_DEVICE') or None)
 
 # --- Enhanced ParserAgent ---
 class ParserAgent:
@@ -85,7 +86,7 @@ class ParserAgent:
                 client = Groq(api_key=settings.GROQ_API_KEY)
                 completion = client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=2000
                 )
@@ -104,7 +105,7 @@ class ParserAgent:
             
             # Parse response
             try:
-                analysis = json.loads(response)
+                analysis = loads_llm(response)
             except Exception as e:
                 # Fallback analysis
                 analysis = {
@@ -475,7 +476,7 @@ class ReasoningEngine:
                 client = Groq(api_key=settings.GROQ_API_KEY)
                 completion = client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=1000
                 )
@@ -494,7 +495,7 @@ class ReasoningEngine:
             
             # Parse response
             try:
-                result = json.loads(response)
+                result = loads_llm(response)
             except Exception:
                 result = {
                     "step": step_number,

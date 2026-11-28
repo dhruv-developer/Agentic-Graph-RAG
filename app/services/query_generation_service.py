@@ -1,3 +1,4 @@
+from app.utils.llm_json import loads_llm
 from typing import List, Dict, Any, Optional, Union
 import json
 import logging
@@ -70,7 +71,7 @@ class QueryGenerationService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=2000
                 )
@@ -88,7 +89,7 @@ class QueryGenerationService:
             
             # Parse response
             try:
-                result = json.loads(response)
+                result = loads_llm(response)
             except Exception as e:
                 # Fallback to simple query if JSON parsing fails
                 result = {
@@ -165,7 +166,7 @@ class QueryGenerationService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=2000
                 )
@@ -183,7 +184,7 @@ class QueryGenerationService:
             
             # Parse response
             try:
-                result = json.loads(response)
+                result = loads_llm(response)
             except Exception as e:
                 # Fallback to simple query if JSON parsing fails
                 result = {
@@ -239,7 +240,7 @@ class QueryGenerationService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=2000
                 )
@@ -257,7 +258,7 @@ class QueryGenerationService:
             
             # Parse response
             try:
-                result = json.loads(response)
+                result = loads_llm(response)
             except Exception as e:
                 # Fallback conversion
                 result = {
@@ -311,7 +312,7 @@ class QueryGenerationService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=2000
                 )
@@ -329,7 +330,7 @@ class QueryGenerationService:
             
             # Parse response
             try:
-                result = json.loads(response)
+                result = loads_llm(response)
             except Exception as e:
                 # Fallback conversion
                 result = {
@@ -395,7 +396,7 @@ class QueryGenerationService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=2000
                 )
@@ -413,7 +414,7 @@ class QueryGenerationService:
             
             # Parse response
             try:
-                result = json.loads(response)
+                result = loads_llm(response)
             except Exception as e:
                 # Fallback optimization
                 result = {
@@ -478,7 +479,7 @@ class QueryGenerationService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=2000
                 )
@@ -496,7 +497,7 @@ class QueryGenerationService:
             
             # Parse response
             try:
-                result = json.loads(response)
+                result = loads_llm(response)
             except Exception as e:
                 # Fallback validation
                 result = {

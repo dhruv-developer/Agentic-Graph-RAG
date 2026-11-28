@@ -10,7 +10,7 @@ import logging
 logger = logging.getLogger("full_pipeline")
 logger.setLevel(logging.INFO)
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+model = SentenceTransformer("all-MiniLM-L6-v2", device=__import__('os').getenv('EMBED_DEVICE') or None)
 
 class FullPipelineService:
 
@@ -90,6 +90,30 @@ class FullPipelineService:
         except Exception as e:
             logger.warning(f"Entity resolution failed: {str(e)}")
             resolved_entities = []
+
+        # -----------------------------
+        # 5️⃣b Write ontology relationships to Neo4j (edges between :Entity nodes)
+        # -----------------------------
+        try:
+            rels = (ontology_result.get("ontology") or {}).get("relationships", []) or []
+            with neo4j_driver.session() as session:
+                for rel in rels:
+                    src, tgt = rel.get("source"), rel.get("target")
+                    rtype = rel.get("relation") or rel.get("type") or "RELATED_TO"
+                    if not src or not tgt:
+                        continue
+                    session.run(
+                        """
+                        MERGE (a:Entity {name: $src})
+                        MERGE (b:Entity {name: $tgt})
+                        MERGE (a)-[r:RELATION {type: $rtype}]->(b)
+                        SET r.confidence = $conf, r.doc_id = $doc_id
+                        """,
+                        src=src, tgt=tgt, rtype=str(rtype),
+                        conf=rel.get("confidence"), doc_id=doc_id,
+                    )
+        except Exception as e:
+            logger.warning(f"Relationship write failed: {str(e)}")
 
         # -----------------------------
         # 6️⃣ Cache in Redis

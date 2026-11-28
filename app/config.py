@@ -77,12 +77,14 @@ redis_client = redis.Redis(
 
 # Qdrant Client
 qdrant_client = QdrantClient(
-    url=f"https://{settings.QDRANT_HOST}:{settings.QDRANT_PORT}",
-    api_key=settings.QDRANT_API_KEY
+    url=f"{os.getenv('QDRANT_SCHEME', 'https')}://{settings.QDRANT_HOST}:{settings.QDRANT_PORT}",
+    api_key=settings.QDRANT_API_KEY or None
 )
 
 # Ensure Qdrant collection exists
-qdrant_client.recreate_collection(
+# create once; recreate_collection here used to wipe every vector on each restart/reload
+if not qdrant_client.collection_exists("entities"):
+  qdrant_client.create_collection(
     collection_name="entities",
     vectors_config=models.VectorParams(
         size=384,  # depends on embedding model

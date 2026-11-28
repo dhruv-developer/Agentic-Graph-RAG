@@ -8,7 +8,7 @@ python-dotenv
 pymongo
 neo4j
 redis
-qdrant-client
+qdrant-client>=1.12,<1.14
 
 # LLM and AI dependencies
 openai>=1.0.0
@@ -42,3 +42,8 @@ pytest
 pytest-asyncio
 black
 flake8
+PyPDF2
+bitarray
+gremlinpython
+mmh3
+rapidfuzz

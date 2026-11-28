@@ -1,3 +1,4 @@
+from app.utils.llm_json import loads_llm
 # # -------------------------------
 # # Utility functions
 # # -------------------------------
@@ -218,7 +219,7 @@ class OntologyService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=4000
                 )
@@ -374,7 +375,7 @@ class OntologyService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1
                 )
                 refined_ontology_raw = completion.choices[0].message.content.strip()
@@ -390,7 +391,7 @@ class OntologyService:
             
             # Parse refined ontology
             try:
-                refined_ontology = json.loads(refined_ontology_raw)
+                refined_ontology = loads_llm(refined_ontology_raw)
             except Exception as e:
                 raise Exception(f"Failed to parse refined ontology JSON: {str(e)}")
             
@@ -465,7 +466,7 @@ class OntologyService:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1
                 )
                 validation_raw = completion.choices[0].message.content.strip()
@@ -481,7 +482,7 @@ class OntologyService:
             
             # Parse validation results
             try:
-                validation_results = json.loads(validation_raw)
+                validation_results = loads_llm(validation_raw)
             except Exception as e:
                 raise Exception(f"Failed to parse validation results JSON: {str(e)}")
             

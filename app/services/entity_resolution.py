@@ -1,3 +1,4 @@
+from app.utils.llm_json import loads_llm
 """
 Enhanced Entity Resolution + Deduplication Service.
 
@@ -40,7 +41,7 @@ groq_client = Groq(api_key=settings.GROQ_API_KEY) if settings.GROQ_API_KEY else 
 openai_client = OpenAI(api_key=settings.OPENAI_API_KEY) if settings.OPENAI_API_KEY else None
 
 # Embedding model
-EMBED_MODEL = SentenceTransformer("all-MiniLM-L6-v2")
+EMBED_MODEL = SentenceTransformer("all-MiniLM-L6-v2", device=__import__('os').getenv('EMBED_DEVICE') or None)
 EMBED_DIM = EMBED_MODEL.get_sentence_embedding_dimension()
 
 # Qdrant collection names
@@ -521,7 +522,7 @@ class EnhancedEntityResolver:
             if groq_client:
                 completion = groq_client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt}],
-                    model="llama-3.3-70b-versatile",
+                    model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                     temperature=0.1,
                     max_tokens=500
                 )
@@ -539,7 +540,7 @@ class EnhancedEntityResolver:
             
             # Parse response
             try:
-                result = json.loads(response)
+                result = loads_llm(response)
                 if result["action"] == "merge":
                     selected_index = result.get("selected_candidate_index", 0)
                     result["selected_candidate"] = candidates[selected_index]
@@ -727,7 +728,7 @@ def choose_canonical_label(candidates: List[Dict], mention: str) -> str:
         if groq_client:
             resp = groq_client.chat.completions.create(
                 messages=[{"role": "user", "content": prompt}],
-                model="llama-3.3-70b-versatile",
+                model=__import__("os").getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
                 temperature=0.0,
             )
             chosen = resp.choices[0].message.content.strip().strip('"').strip()
